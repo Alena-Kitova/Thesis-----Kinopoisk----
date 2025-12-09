@@ -9,22 +9,23 @@ API‑тесты (проверка REST‑эндпоинтов через reques
 
 # 2. Структура проекта
 
-Thesis-----Kinopoisk----/
-├── Thesis_Kinopoisk/
+Thesis_Kinopoisk/
+├── __init__.py
+├── README.md                 # Эта документация
+├── pytest.ini              # Конфигурация pytest
+├── config.py               # Базовые настройки (URL, API‑ключ, браузер)
+├── requirements.txt          # Зависимости
+├── test_data.py            # Константы тестовых данных
+├── conftest.py             # Общие фикстуры pytest
+├── Pages/
 │   ├── __init__.py
-│   ├── config.py  
-│   ├── conftest.py  
-│   ├── Pages/
-│   │   ├── __init__.py
-│   │   ├── api_kinopoisk.py
-│   │   └── ui_kinopoisk.py
-│   └── Tests/
-│       ├── __init__.py
-│       ├── test_api_kinopoisk.py
-│       └── test_ui_kinopoisk.py
-├── pytest.ini            
-├── README.md
-└── requirements.txt
+│   ├── api_kinopoisk.py     # Класс-клиент для API Кинопоиска
+│   └── ui_kinopoisk.py     # Класс-страница для UI Кинопоиска
+└── Test/
+    ├── __init__.py
+    ├── test_api_kinopoisk.py # Тесты API
+    └── test_ui_kinopoisk.py  # Тесты UI
+
 
 # 3. Предварительные требования:
 
@@ -57,39 +58,29 @@ markers =
     ui: Тесты UI
     api: Тесты API
 
-# 5. Описание компонентов
-## 5.1. Pages/api_kinopoisk.py
-Класс APIKinopoisk реализует методы для работы с API:
+# 5. Тестовые данные
+Данные для тестов определены в test_data.py:
 
-films_by_director() — поиск по режиссёру;
-search_films_by_keywords() — поиск по ключевым словам;
-search_films_by_genre() — поиск по жанру;
-и другие (см. код).
-## 5.2. Pages/ui_kinopoisk.py
-Класс UIKinopoisk абстрагирует взаимодействие с UI:
-
-open() — открытие страницы;
-search() — ввод запроса в поиск;
-get_search_results() — получение результатов поиска;
-wait_for_elements() — ожидание элементов.
-## 5.3. conftest.py
-Фикстура driver() — инициализация браузера;
-Фикстура kinopoisk_page() — создание экземпляра UIKinopoisk;
-Параметр --test-type для выбора режима запуска.
+## 5.1 UI‑тесты (UI_SEARCH_QUERIES, UI_EXPECTED_TEXT)
+Поисковые запросы: кириллица, латиница, год, иероглифы, частичный запрос, пустой запрос.
+Ожидаемые фрагменты текста в результатах.
+## 5.2 API‑тесты (API_SEARCH_QUERIES, API_EXPECTED_STATUS)
+Запросы: режиссёр, ключевые слова, жанр, смайлики, случайные буквы, спецсимволы, пробел, неверный ключ.
+Ожидаемые статусы: 200, 400, 401, 500.
 
 # 6. Запуск тестов
 ## 6.1. Основные команды
 Все тесты:
    ```bash
-      pytest -v
+      pytest
    ```
 Только UI‑тесты:
    ```bash
-      pytest -m "ui" -v
+      pytest -m "ui"
    ```
 Только API‑тесты:
    ```bash
-      pytest -m "api" -v
+      pytest -m "api"
    ```
 Тесты с генерацией отчета Allure:
    ```bash

@@ -6,7 +6,7 @@ from Thesis_Kinopoisk.config import BASE_URL
 
 
 class UIKinopoisk:
-    DEFAULT_WAIT = 70
+    DEFAULT_WAIT = 10
     SEARCH_INPUT_SELECTOR = "input[name='kp_query']"
     SEARCH_RESULTS_SELECTOR = ".search_results.search_results_last"
     MOVIE_METRICS_SELECTOR = ".js-serp-metrika"
@@ -24,8 +24,9 @@ class UIKinopoisk:
         Выполняет поиск по запросу.
         :param query: строка запроса
         """
-        search_input = self.driver.find_element(
-            By.CSS_SELECTOR, self.SEARCH_INPUT_SELECTOR
+        wait = WebDriverWait(self.driver, self.DEFAULT_WAIT)
+        search_input = wait.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, self.SEARCH_INPUT_SELECTOR))
         )
         search_input.clear()
         if query:
